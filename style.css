@@ -1,25 +1,106 @@
+/* ========== GLOBAL STYLES ========== */
 * {
-    box-sizing: border-box;
-    padding: 0;
     margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
-    background: #f2f2f2;
+    font-family: "Poppins", sans-serif;
+    line-height: 1.6;
+    background-color: #f4f6f8;
+    color: #222;
+    transition: background-color 0.3s, color 0.3s;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 70px;
+}
+
+/* ========== NAVIGATION BAR ========== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #0066ff;
+}
+
+nav {
+    background-color: #0066ff;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+nav .logo {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+nav ul.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: opacity 0.2s;
+    padding: 0.5rem 0;
+    display: inline-block;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    opacity: 0.8;
+    border-bottom: 2px solid #fff;
+}
+
+/* Theme toggle */
+#theme-toggle {
+    background: #fff;
+    color: #000;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s, color 0.3s;
+    user-select: none;
+}
+
+#theme-toggle:hover,
+#theme-toggle:focus {
+    background: #e0e0e0;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* ========== MAIN CONTENT AREAS ========== */
+main {
+    flex: 1;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
+    padding: 2rem 1rem;
+    width: 100%;
 }
 
+/* ========== PROFILE CARD (INDEX PAGE) ========== */
 article[data-testid="test-profile-card"] {
     background: #fff;
-    padding: 1.5em;
+    padding: 2rem;
     border-radius: 10px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     max-width: 400px;
-    width: 99%;
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -31,43 +112,83 @@ img[data-testid="test-user-avatar"] {
     border-radius: 50%;
     object-fit: cover;
     margin-bottom: 1rem;
+    border: 3px solid #0066ff;
 }
 
-h2 {
-    margin-bottom: 5px;
+article h2 {
+    margin-bottom: 0.5rem;
+    color: #222;
+    text-align: center;
+}
+
+article h3 {
+    color: #222;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
 }
 
 p[data-testid="test-user-bio"] {
-    font-size: small;
-    color: green;
-    padding: 5px;
+    font-size: 0.9rem;
+    color: #2a9d8f;
+    padding: 0.5rem 0;
+    text-align: center;
 }
 
 p[data-testid="test-user-time"] {
     font-family: monospace;
-    font-size: small;
+    font-size: 0.85rem;
     color: #666;
-    display: block;
-    padding: 10px;
+    padding: 0.75rem 0;
+    text-align: center;
 }
 
-nav,
-section {
-    margin: 10px 0;
+/* Profile sections */
+.profile-content {
+    width: 100%;
 }
 
-ul {
+.profile-section,
+.social-nav {
+    margin: 1rem 0;
+    width: 100%;
+}
+
+/* Social nav specific styling */
+.social-nav {
+    background: transparent;
+    padding: 0;
+}
+
+.social-nav h3 {
+    color: #222;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.social-nav ul li a {
+    color: #000;
+}
+
+article ul {
     list-style: none;
+    padding-left: 0;
 }
 
-ul li {
-    margin: 5px;
-    font-size: 12px;
+article ul li {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    color: #222;
 }
 
-a {
+article a {
     text-decoration: none;
     color: #007bff;
+    transition: color 0.2s;
+}
+
+article a:hover {
+    color: #0056b3;
+    text-decoration: underline;
 }
 
 a:focus,
@@ -78,65 +199,312 @@ img:focus {
     border-radius: 4px;
 }
 
-/* Theme toggle */
-#theme-toggle {
-    background: #007bff;
-    color: white;
-    padding: 0.5rem 1rem;
+/* ========== ABOUT PAGE ========== */
+main[data-testid="test-about-page"] {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: block;
+}
+
+main[data-testid="test-about-page"] section {
+    margin-bottom: 2rem;
+}
+
+main[data-testid="test-about-page"] h2 {
+    color: #0066ff;
+    margin-bottom: 0.75rem;
+    font-size: 1.5rem;
+}
+
+main[data-testid="test-about-page"] ul {
+    list-style: disc;
+    padding-left: 2rem;
+}
+
+main[data-testid="test-about-page"] ul li {
+    margin: 0.5rem 0;
+    font-size: 1rem;
+}
+
+main[data-testid="test-about-page"] p {
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* ========== CONTACT PAGE ========== */
+.contact-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: block;
+}
+
+#contact-form {
+    width: 100%;
+}
+
+#contact-form h2 {
+    color: #0066ff;
+    margin-bottom: 1.5rem;
     text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #222;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #0066ff;
+    box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+#contact-form button[type="submit"] {
+    width: 100%;
+    background-color: #0066ff;
+    color: #fff;
     border: none;
+    padding: 0.875rem 1.5rem;
     border-radius: 6px;
     cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color 0.3s;
     margin-top: 1rem;
-    user-select: none;
 }
 
-/* Focused and hover styles for toggle */
-#theme-toggle:hover,
-#theme-toggle:focus {
-    background: #0056b3;
+#contact-form button[type="submit"]:hover {
+    background-color: #0052cc;
 }
 
-/* Dark mode */
+#contact-form button[type="submit"]:focus {
+    outline: 2px solid #0066ff;
+    outline-offset: 2px;
+}
+
+.error {
+    color: #e63946;
+    font-size: 0.875rem;
+    display: block;
+    margin-top: 0.25rem;
+    min-height: 1.2rem;
+}
+
+.success {
+    color: #2a9d8f;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 1rem;
+}
+
+/* ========== DARK MODE ========== */
 body.dark {
-    background: #111;
-    color: #eee;
+    background-color: #121212;
+    color: #f1f1f1;
 }
 
-body.dark article {
-    background: #1e1e1e;
+body.dark header {
+    background-color: #1f1f1f;
 }
 
-body.dark img[data-testid="test-user-avatar"] {
-    border: 2px solid #444;
+body.dark nav {
+    background-color: #1f1f1f;
+}
+
+body.dark article[data-testid="test-profile-card"],
+body.dark main[data-testid="test-about-page"],
+body.dark .contact-container {
+    background-color: #1e1e1e;
+    color: #f1f1f1;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+}
+
+body.dark article h2,
+body.dark article h3 {
+    color: #4ea8de;
+}
+
+body.dark main[data-testid="test-about-page"] h2 {
+    color: #4ea8de;
 }
 
 body.dark p[data-testid="test-user-time"] {
-    color: white;
+    color: #aaa;
+}
+
+body.dark article ul li {
+    color: #f1f1f1;
+}
+
+body.dark img[data-testid="test-user-avatar"] {
+    border-color: #4ea8de;
+}
+
+body.dark article a,
+body.dark main a {
+    color: #4ea8de;
 }
 
 body.dark #theme-toggle {
-    background: white;
-    color: black;
+    background: #333;
+    color: #fff;
 }
 
+body.dark #theme-toggle:hover,
+body.dark #theme-toggle:focus {
+    background: #444;
+}
+
+body.dark .form-group label {
+    color: #f1f1f1;
+}
+
+body.dark .form-group input,
+body.dark .form-group textarea {
+    background-color: #2a2a2a;
+    border-color: #444;
+    color: #f1f1f1;
+}
+
+body.dark .form-group input:focus,
+body.dark .form-group textarea:focus {
+    border-color: #4ea8de;
+    box-shadow: 0 0 0 3px rgba(78, 168, 222, 0.2);
+}
+
+/* Smooth transitions */
 body,
 article,
-#theme-toggle {
-    transition: background 0.3s, color 0.3s;
+main,
+#theme-toggle,
+input,
+textarea {
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 1rem;
+    }
 
-@media (min-width: 768px) {
+    nav ul.nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    #theme-toggle {
+        margin-top: 0;
+        margin-left: auto;
+    }
+
+    .contact-container,
+    main[data-testid="test-about-page"] {
+        padding: 1.5rem;
+    }
+
+    article[data-testid="test-profile-card"] {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding-top: 90px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    nav ul.nav-links {
+        width: 100%;
+        justify-content: center;
+    }
+
+    #theme-toggle {
+        width: 100%;
+    }
+
+    .contact-container,
+    main[data-testid="test-about-page"] {
+        padding: 1rem;
+    }
+}
+
+/* Desktop layout for profile card */
+@media (min-width: 769px) {
+    nav {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    nav ul.nav-links {
+        flex-direction: row;
+        gap: 2rem;
+    }
+
     article[data-testid="test-profile-card"] {
         flex-direction: row;
         align-items: flex-start;
         text-align: left;
         max-width: 700px;
-        gap: 10px;
     }
 
-    figure {
+    article figure {
         margin-right: 2rem;
+        flex-shrink: 0;
+    }
+
+    article .profile-content {
+        flex: 1;
+    }
+
+    p[data-testid="test-user-bio"],
+    p[data-testid="test-user-time"] {
+        text-align: left;
+    }
+
+    article h2 {
+        text-align: left;
+        height: 20px;
+        padding-bottom: 20px;
     }
 }
