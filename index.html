@@ -4,11 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile Card | HNG Stage 0</title>
+    <title>Profile Card | HNG Stage 1</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <header>
+        <nav aria-label="Main Navigation">
+            <ul class="nav-links">
+                <li><a href="index.html" data-testid="nav-home" class="active">Home</a></li>
+                <li><a href="about.html" data-testid="nav-about">About</a></li>
+                <li><a href="contact.html" data-testid="nav-contact">Contact</a></li>
+            </ul>
+            <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        </nav>
+    </header>
+
     <main>
         <article data-testid="test-profile-card" tabindex="0" aria-label="Profile card for Mitchel Okoh">
             <figure>
@@ -16,7 +27,7 @@
                     tabindex="0">
             </figure>
 
-            <section data-testid="test-user-info">
+            <section data-testid="test-user-info" class="profile-content">
                 <header>
                     <h2 data-testid="test-user-name" tabindex="0">Mitchel Okoh</h2>
                 </header>
@@ -29,18 +40,17 @@
                     Current time in Milliseconds:
                 </p>
 
-
-                <nav aria-label="social-links">
-                    <h3 data-testid="test-user-social"> Social Links</h3>
+                <nav aria-label="Social links" class="social-nav">
+                    <h3 data-testid="test-user-social">Social Links</h3>
                     <ul data-testid="test-user-social-links">
-                        <li><a href="https://x.com/Okoh_mitchel" target="_blank" rel="noopener"
+                        <li><a href="https://x.com/Okoh_mitchel" target="_blank" rel="noopener noreferrer"
                                 data-testid="test-user-social-twitter">Twitter</a></li>
-                        <li><a href="https://github.com/" target="_blank" rel="noopener"
+                        <li><a href="https://github.com/" target="_blank" rel="noopener noreferrer"
                                 data-testid="test-user-social-github">GitHub</a></li>
                     </ul>
                 </nav>
 
-                <section aria-labelledby="hobbies-title">
+                <section aria-labelledby="hobbies-title" class="profile-section">
                     <h3 id="hobbies-title">Hobbies</h3>
                     <ul data-testid="test-user-hobbies">
                         <li>Coding</li>
@@ -48,22 +58,17 @@
                         <li>Gaming</li>
                     </ul>
                 </section>
-                <section aria-labelledby="dislike-title">
-                    <h3 id="dislike-title">Dislikes</h3>
+
+                <section aria-labelledby="dislikes-title" class="profile-section">
+                    <h3 id="dislikes-title">Dislikes</h3>
                     <ul data-testid="test-user-dislikes">
                         <li>Procrastination</li>
                         <li>Slow Internet</li>
                     </ul>
                 </section>
-                
-                <button tabindex="0" id="theme-toggle" aria-label="Toggle theme between light and dark">
-                    Toggle Theme 🌙
-                </button>
             </section>
-
         </article>
     </main>
-
 
     <script src="./script.js"></script>
 </body>
